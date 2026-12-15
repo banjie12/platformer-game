@@ -1,0 +1,72 @@
+
+name: Deploy all branches to GitHub Pages
+
+on:
+  push:
+    branches:
+      - '**'
+  delete:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Prepare website
+        run: |
+          mkdir -p _site
+
+          git fetch --prune origin \
+            '+refs/heads/*:refs/remotes/origin/*'
+
+          while IFS= read -r ref; do
+            branch="${ref#origin/}"
+
+            if [ "$branch" = "HEAD" ]; then
+              continue
+            fi
+
+            if [ "$branch" = "main" ]; then
+              dest="_site"
+            else
+              slug="${branch//\//--}"
+              dest="_site/branch/$slug"
+            fi
+
+            mkdir -p "$dest"
+
+            git archive "$ref" | tar -x -C "$dest"
+
+            rm -rf "$dest/.github" "$dest/.git"
+
+          done < <(git for-each-ref \
+            --format='%(refname:short)' refs/remotes/origin/)
+
+          touch _site/.nojekyll
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy website
+        uses: actions/deploy-pages@v4
+        id: deployment
