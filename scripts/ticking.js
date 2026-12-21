@@ -17,7 +17,7 @@ export const ticking = {
         this.lastTime = performance.now();
 
         //Figure out if a tick should be run
-        if(this.totalTime >= 1000 / this.ticksPerSecond * tickCount) {
+        if(this.totalTime >= 1000 / this.ticksPerSecond * this.tickCount) {
             //Run all tick functions
             graphics.tick();
         }
