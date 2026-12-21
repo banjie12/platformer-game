@@ -21,7 +21,7 @@ export const ticking = {
             //Run all tick functions
             graphics.tick();
 
-            tickCount++;
+            this.tickCount++;
         }
     }
 };
