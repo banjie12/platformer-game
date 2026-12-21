@@ -1,3 +1,5 @@
+import { graphics } from "./graphics.js"
+
 //Ticking object
 const ticking = {
     //Timing and ticking variables - determine when a tick should be run 
@@ -17,6 +19,7 @@ const ticking = {
         //Figure out if a tick should be run
         if(this.totalTime >= 1000 / this.ticksPerSecond * tickCount) {
             //Run all tick functions
+            graphics.tick();
         }
     }
 };
