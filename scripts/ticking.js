@@ -20,6 +20,8 @@ export const ticking = {
         if(this.totalTime >= 1000 / this.ticksPerSecond * this.tickCount) {
             //Run all tick functions
             graphics.tick();
+
+            tickCount++;
         }
     }
 };
