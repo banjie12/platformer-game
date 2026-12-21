@@ -1,7 +1,7 @@
 import { graphics } from "./graphics.js"
 
 //Ticking object
-const ticking = {
+export const ticking = {
     //Timing and ticking variables - determine when a tick should be run 
     totalTime: 0,
     lastTime: null,

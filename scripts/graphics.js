@@ -1,5 +1,5 @@
 //Graphics object
-const graphics = {
+export const graphics = {
     //Canvas and ctx
     canvas: document.getElementById("canvas"),
     ctx: document.getElementById("canvas").getContext("2d"),
